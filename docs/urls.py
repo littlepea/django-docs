@@ -1,11 +1,12 @@
-from django.urls.conf import re_path
-from docs.views import DocsRootView, serve_docs, DOCS_DIRHTML
+from django.urls import re_path
+
+from docs.views import DOCS_DIRHTML, DocsRootView, serve_docs
 
 urlpatterns = []
 
 if not DOCS_DIRHTML:
     urlpatterns += [
-        re_path(r'^$', DocsRootView.as_view(permanent=True), name='docs_root'),
+        re_path(r"^$", DocsRootView.as_view(permanent=True), name="docs_root"),
     ]
 
 urlpatterns += [
